@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loadgen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: loadgen
+  template:
+    metadata:
+      labels:
+        app: loadgen
+    spec:
+      containers:
+        - name: loadgen
+          image: curlimages/curl:8.5.0
+          command:
+            - sh
+            - -c
+            - |
+              while true; do
+                curl -s "http://http-demo:8000/work?ms=60" >/dev/null;
+                sleep 0.05;
+              done
